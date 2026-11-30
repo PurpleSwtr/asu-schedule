@@ -3,7 +3,6 @@ import type { Announcement } from "~/composables/useAnnouncements"
 
 const toast = useToast()
 const { init, pendingModals, pendingToasts, markSeen } = useAnnouncements()
-const { fire } = useConfetti()
 const { init: initAppSettings, showTutorials } = useAppSettings()
 const { init: initFirstLaunch } = useFirstLaunch()
 
@@ -59,17 +58,6 @@ const queueToasts = () => {
   showNextToast()
 }
 
-watch(currentList, (list) => {
-  if (list) {
-    fire({
-      emojis: ["📅", "🎉", "✨", "🏆", "⭐"],
-      emojiCount: 10,
-      emojiSize: 72,
-      colorCount: 40,
-    })
-  }
-})
-
 watch(showTutorials, (v) => {
   if (!v) currentList.value = null
 })
@@ -91,7 +79,7 @@ onBeforeUnmount(() => {
 <template>
   <UModal
     :open="currentList !== null"
-    :ui="{ overlay: 'bg-black/60' }"
+    :ui="{ overlay: 'z-[9999] bg-black/60', content: 'z-[10000]' }"
     @update:open="
       (v: boolean) => {
         if (v) return

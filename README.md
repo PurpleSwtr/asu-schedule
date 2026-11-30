@@ -1,24 +1,59 @@
-# AsuSchedule
+<p align="center">
+  <a href="https://purpleswtr.github.io/asu-schedule/">
+    <img src="assets/favicon.svg" width="96" alt="AsuSchedule">
+  </a>
+</p>
 
-Статическое веб-приложение для просмотра расписания занятий МАДИ на Nuxt 4 + Nuxt UI. Разворачивается на GitHub Pages.
+<h1 align="center">AsuSchedule</h1>
+
+<p align="center">
+  <b>Расписание занятий МАДИ в удобном веб-приложении</b>
+</p>
+
+<p align="center">
+  <img alt="Nuxt 4" src="https://img.shields.io/badge/Nuxt-4-00DC82?style=flat&logo=nuxt&logoColor=white">
+  <img alt="Nuxt UI" src="https://img.shields.io/badge/Nuxt%20UI-00DC82?style=flat&logo=nuxt&logoColor=white">
+<img alt="Motion" src="https://img.shields.io/badge/Motion-fff312?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAzIDM4NiI+PHBhdGggZmlsbD0iIzAwMDAwMCIgZD0iTTQxNi40NzMgMCAxOTguNTQgMzg1LjY2SDBMMTcwLjE3IDg0LjUyMkMxOTYuNTQ5IDM3Ljg0MiAyNjIuMzc3IDAgMzE3LjIwMyAwWm00ODYuODc1IDk2LjQxNWMwLTUzLjI0OSA0NC40NDQtOTYuNDE1IDk5LjI3LTk2LjQxNSA1NC44MjYgMCA5OS4yNyA0My4xNjYgOTkuMjcgOTYuNDE1IDAgNTMuMjQ4LTQ0LjQ0NCA5Ni40MTUtOTkuMjcgOTYuNDE1LTU0LjgyNiAwLTk5LjI3LTQzLjE2Ny05OS4yNy05Ni40MTVaTTQ1My42OTkgMGgxOTguNTRMNDM0LjMwNiAzODUuNjZoLTE5OC41NFptMjM0LjQ5MiAwaDE5OC41NDJMNzE2LjU2IDMwMS4xMzhjLTI2LjM3OCA0Ni42OC05Mi4yMDcgODQuNTIyLTE0Ny4wMzIgODQuNTIyaC05OS4yN1oiLz48L3N2Zz4=">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="https://purpleswtr.github.io/asu-schedule/"><img src="assets/preview.gif" alt="Превью AsuSchedule" width="860"></a>
+</p>
+
+<p align="center">
+  <a href="https://purpleswtr.github.io/asu-schedule/"><b>Открыть сайт</b></a>
+</p>
+
+## Зачем?
+
+У нас никогда не было удобного расписания, и я не придумал ничего лучше, чем сделать своё.
+
+Расписание на официальном сайте:
+
+<p align="center">
+  <a href="https://raspisanie.madi.ru/tplan/r/?task=7"><img src="assets/madi.webp" alt="Расписание МАДИ" width="860"></a>
+</p>
+
+## Состояние проекта
+
+Расписанием активно пользуются два потока студентов (5 групп), а также есть задел на размещение этого расписания внутри кафедры и для её нужд. Возможно, когда-нибудь и как основное расписание на сайте МАДИ.
 
 ## Возможности
 
-- Расписание по неделям: числитель и знаменатель
-- Переключение между группами (группы подхватываются автоматически из файлов в `/public`)
-- Пары «1 раз в месяц» с ручным расписанием дат
-- Просмотр по произвольной дате (календарь) с корректным определением недели
-- Заметки к занятиям с привязкой к дате и паре (хранятся локально)
+- Расписание парсится прямо с сайта с помощью Python-скриптов
+- Пары «1 раз в месяц» с ручным расписанием дат, единственное приложение в котором это реализовано (ВУЗ не предоставляет инофрмацию об этом)
+- Адаптивный мобильный интерфейс
+- Просмотр по произвольной дате с корректным определением недели
+- Парсинг полных ФИО преподавателей
+- Заметки к занятиям с привязкой к дате и паре
 - Календарь заметок по месяцам
 - Заметки по предметам
 - Свайп для переключения дней недели
-- Персонализация: светлая/тёмная тема, 11 вариантов тёмной темы, скругление элементов, масштаб текста, плотность интерфейса
-- Акцентный цвет: 12 пресетов + свой цвет через удобный пикер
-- Подложки чипов: пастельные / тональные / прозрачные (с живым превью в настройках)
-- Настраиваемые цвета плашек: лабораторки, лекции, практика, недели
-- Экспорт/импорт всех данных в файл (заметки, группа, тема, настройки) - перенос между устройствами
-- История изменений и обратная связь внутри приложения
-- Адаптивный мобильный интерфейс
+- Персонализация: светлая/тёмная тема, 11 вариантов тёмной темы, масштаб текста, и другие
+- Акцентный цвет: 12 пресетов + свой цвет через пикер
+- Экспорт/импорт всех данных в файл для переноса между устройствами
+- История изменений, туториалы при обновлениях и обратная связь внутри приложения
 
 ## Локальный запуск
 

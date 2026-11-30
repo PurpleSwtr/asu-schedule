@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="shrink-0 border-b border-(--ui-border)">
+  <header class="shrink-0 border-b border-(--ui-border) relative z-50">
     <div class="flex items-center justify-between px-4 py-3">
       <div class="relative">
         <UDropdownMenu :items="menuItems" :ui="{ content: 'w-56' }">
@@ -125,7 +125,7 @@ onBeforeUnmount(() => {
         >
           <div
             v-if="showMenuTooltip"
-            class="absolute left-0 top-full mt-2 z-10 max-w-xs rounded-lg shadow-lg border border-(--ui-border) bg-(--ui-bg) p-3"
+            class="absolute left-0 top-full mt-2 z-[9999] max-w-xs rounded-lg shadow-lg border border-(--ui-border) bg-(--ui-bg) p-3"
           >
             <div class="flex items-start gap-2">
               <UIcon

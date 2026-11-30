@@ -8,7 +8,12 @@ export const useAppSettings = () => {
   const init = () => {
     if (import.meta.server) return
     confettiOnLaunch.value = localStorage.getItem(CONFETTI_KEY) === 'true'
-    showTutorials.value = localStorage.getItem(TUTORIALS_KEY) !== 'false'
+    const storedTutorials = localStorage.getItem(TUTORIALS_KEY)
+    if (storedTutorials !== null) {
+      showTutorials.value = storedTutorials !== 'false'
+    } else {
+      showTutorials.value = true
+    }
   }
 
   const setConfettiOnLaunch = (value: boolean) => {

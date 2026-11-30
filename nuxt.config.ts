@@ -53,7 +53,7 @@ export default defineNuxtConfig({
   },
   ssr: false,
   colorMode: {
-    preference: "system",
+    preference: "light",
     fallback: "light",
   },
   app: {
@@ -61,7 +61,7 @@ export default defineNuxtConfig({
     head: {
       title: "Расписание МАДИ",
       link: [
-        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
       ],
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1" },
