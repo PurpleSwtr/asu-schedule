@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="iconGradient" gradientUnits="userSpaceOnUse"
+                    x1="0" y1="0" x2="512" y2="512">
+      <stop offset="0%"   stop-color="#956cf4" />
+      <stop offset="100%" stop-color="#40c178" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="100" ry="100" fill="#FFFFFF" />
+
+  <g fill="none" stroke="url(#iconGradient)" stroke-width="18"
+     stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M 100 160 C 180 130, 240 150, 256 170 C 272 150, 332 130, 412 160 L 412 370 C 332 340, 272 360, 256 380 C 240 360, 180 340, 100 370 Z" />
+
+    <line x1="256" y1="170" x2="256" y2="380" />
+
+    <g transform="translate(0, -10)">
+      <path d="M 150 240 Q 182.5 228 215 240" />
+      <path d="M 150 280 Q 182.5 268 215 280" />
+      <path d="M 150 320 Q 182.5 308 215 320" />
+
+      <path d="M 297 240 Q 329.5 228 362 240" />
+      <path d="M 297 280 Q 329.5 268 362 280" />
+      <path d="M 297 320 Q 329.5 308 362 320" />
+    </g>
+
+    <circle cx="256" cy="160" r="45" fill="#FFFFFF" />
+
+    <polyline points="256,135 256,160 275,170" />
+  </g>
+</svg>
