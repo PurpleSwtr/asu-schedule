@@ -486,10 +486,11 @@ export const useSchedule = () => {
     const group = scheduleData.value.groups[groupId]
     if (!group) return false
     const ms = group.monthlySchedule || {}
-    if (Object.keys(ms).length > 0) return false
-    return Object.values(group.days).some((day) =>
-      (day as Lesson[]).some((l) => l.schedule === "месяц"),
-    )
+    const monthlyLessons = Object.values(group.days)
+      .flat()
+      .filter((l) => l.schedule === "месяц")
+    if (monthlyLessons.length === 0) return false
+    return monthlyLessons.some((l) => !l.monthlyKey || !ms[l.monthlyKey])
   }
 
   const setGroup = (g: string) => {
@@ -501,8 +502,19 @@ export const useSchedule = () => {
         color: "warning",
         title: "Пары «1 раз в месяц»",
         description:
-          "Для этой группы нет ручного расписания занятий раз в месяц. Такие пары могут отображаться некорректно - проверьте их вручную.",
-        duration: 8000,
+          "Для части пар этой группы нет точных дат. Они могут отображаться некорректно. Проверьте их вручную или сообщите даты через форму.",
+        duration: 10000,
+        actions: [
+          {
+            label: "Сообщить даты",
+            color: "neutral",
+            variant: "subtle",
+            size: "sm",
+            to: "https://github.com/PurpleSwtr/asu-schedule/issues/new?template=monthly-schedule.yml",
+            target: "_blank",
+            rel: "noopener noreferrer",
+          },
+        ],
       })
     }
   }
@@ -543,30 +555,23 @@ export const useSchedule = () => {
     weekType: "numerator" | "denominator",
   ): boolean => {
     const ms = currentMonthlySchedule.value
-    const hasManualSchedule = Object.keys(ms).length > 0
+    const entry = lesson.monthlyKey ? ms[lesson.monthlyKey] : undefined
 
-    // Есть ручное расписание monthly — показываем СТРОГО по нему,
-    // без угадывания. Пары без записи в конфиге не показываем.
-    if (hasManualSchedule) {
-      if (lesson.monthlyKey && ms[lesson.monthlyKey]) {
-        const entry = ms[lesson.monthlyKey]
-        // Явный список дат — точный вариант (для неравномерных интервалов).
-        if (entry.dates && entry.dates.length > 0) {
-          return entry.dates.some(
-            (d) => getWeekNumberForDate(d) === weekNumber,
-          )
-        }
-        const interval = entry.intervalWeeks || 4
-        const firstWeek = getWeekNumberForDate(entry.firstDate)
-        if (firstWeek === null) return false
-        if (weekNumber < firstWeek) return false
-        return (weekNumber - firstWeek) % interval === 0
+    // Для пары есть точные даты — показываем строго по ним, без угадывания.
+    if (entry) {
+      // Явный список дат — точный вариант (для неравномерных интервалов).
+      if (entry.dates && entry.dates.length > 0) {
+        return entry.dates.some((d) => getWeekNumberForDate(d) === weekNumber)
       }
-      return false
+      const interval = entry.intervalWeeks || 4
+      const firstWeek = getWeekNumberForDate(entry.firstDate)
+      if (firstWeek === null) return false
+      if (weekNumber < firstWeek) return false
+      return (weekNumber - firstWeek) % interval === 0
     }
 
-    // Нет ручного расписания — показываем месячные пары ВСЕГДА
-    // в недели нужного типа: в числитель — «в числ.», в знаменатель — «в знам.».
+    // Нет точных дат для этой пары — показываем её по типу недели,
+    // чтобы она не исчезала из расписания. Включено предупреждение тостом.
     if (lesson.monthlyType === "числитель") return weekType === "numerator"
     if (lesson.monthlyType === "знаменатель") return weekType === "denominator"
 

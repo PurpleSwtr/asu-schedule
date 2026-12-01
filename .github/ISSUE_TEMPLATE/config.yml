@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Пары «1 раз в месяц», добавить даты
+    url: https://github.com/PurpleSwtr/asu-schedule/issues/new?template=monthly-schedule.yml
+    about: Сообщите реальные даты пар для своей группы
+  - name: Вопрос автору в Telegram
+    url: https://t.me/purpleswtr
+    about: Если удобнее написать напрямую
